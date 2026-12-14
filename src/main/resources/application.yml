@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:study;MODE=MariaDB;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true          # http://localhost:8080/h2-console  (JDBC URL 은 위 url 그대로)
+  jpa:
+    hibernate:
+      ddl-auto: none         # 회사와 동일: JPA 가 테이블을 만들지 않음 → schema.sql 이 만듦
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always           # 시작할 때 schema.sql → data.sql 실행
+      encoding: UTF-8
+
+logging:
+  level:
+    org.hibernate.SQL: debug                       # 실행된 SQL
+    org.hibernate.type.descriptor.sql.BasicBinder: trace   # ? 에 들어간 값 (Boot 2.7 = Hibernate 5)
